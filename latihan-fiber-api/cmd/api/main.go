@@ -8,6 +8,7 @@ import (
 	"latihan-fiber/internal/router"
 
 	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/cors"
 )
 
 func main() {
@@ -54,6 +55,26 @@ func main() {
 			})
 		},
 	})
+
+	// Mengatur middleware CORS
+	app.Use(cors.New(cors.Config{
+		AllowOrigins: []string{"http://localhost:5173"},
+		AllowMethods: []string{
+			"GET",
+			"POST",
+			"PUT",
+			"PATCH",
+			"DELETE",
+			"OPTIONS",
+		},
+		AllowHeaders: []string{
+			"Origin",
+			"Content-Type",
+			"Accept",
+			"Authorization",
+			"X-Api-Key",
+		},
+	}))
 
 	// Mengatur routing API
 	router.SetupRoutes(app)

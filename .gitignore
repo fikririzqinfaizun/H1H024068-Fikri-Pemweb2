@@ -1,0 +1,26 @@
+# Environment dan kredensial
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Dependency
+node_modules/
+vendor/
+
+# Build dan cache
+dist/
+dist-ssr/
+bootstrap/cache/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# Log dan file sementara
+*.log
+.DS_Store
+Thumbs.db

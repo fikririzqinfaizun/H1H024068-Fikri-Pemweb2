@@ -42,6 +42,12 @@ func SetupRoutes(app *fiber.App) {
 	// Endpoint logout untuk mencabut token JWT
 	autentikasi.Post("/auth/logout", handler.Logout)
 
+	// Endpoint referensi program studi untuk formulir frontend
+	autentikasi.Get(
+		"/referensi/program-studi",
+		handler.DaftarProgramStudi,
+	)
+
 	// =====================================================
 	// ENDPOINT MAHASISWA
 	// =====================================================

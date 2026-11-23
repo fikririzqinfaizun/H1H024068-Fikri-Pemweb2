@@ -9,6 +9,22 @@ use App\Models\ProgramStudi;
 class ProgramStudiController extends Controller
 {
     /**
+     * Menampilkan seluruh daftar program studi.
+     */
+    public function index()
+    {
+        $programStudi = ProgramStudi::query()
+            ->orderBy('nama')
+            ->get();
+
+        return response()->json([
+            'sukses' => true,
+            'pesan' => 'Daftar program studi berhasil diambil',
+            'data' => $programStudi,
+        ]);
+    }
+
+    /**
      * Menampilkan daftar mahasiswa berdasarkan program studi.
      */
     public function mahasiswa(string $id)

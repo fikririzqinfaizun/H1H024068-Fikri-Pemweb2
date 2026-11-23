@@ -6,6 +6,12 @@ use App\Http\Controllers\Api\MatakuliahController;
 use App\Http\Controllers\Api\ProgramStudiController;
 use Illuminate\Support\Facades\Route;
 
+/*
+|--------------------------------------------------------------------------
+| Status API
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/status', function () {
     return response()->json([
         'sukses' => true,
@@ -31,13 +37,23 @@ Route::post('/auth/register', [AuthController::class, 'register']);
 Route::post('/auth/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1');
 
+/*
+|--------------------------------------------------------------------------
+| Route Terlindungi
+|--------------------------------------------------------------------------
+*/
+
 Route::middleware('auth:sanctum')->group(function () {
+
+    /*
+    |--------------------------------------------------------------------------
+    | Profil dan Autentikasi
+    |--------------------------------------------------------------------------
+    */
 
     Route::get('/auth/profil', [AuthController::class, 'profil']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::post('/auth/logout-semua', [AuthController::class, 'logoutSemua']);
-
-    // Ubah password
     Route::put('/auth/password', [AuthController::class, 'ubahPassword']);
 
     /*
@@ -73,8 +89,16 @@ Route::middleware('auth:sanctum')->group(function () {
     |--------------------------------------------------------------------------
     */
 
+    // Menampilkan seluruh daftar program studi
+    Route::get(
+        '/referensi/program-studi',
+        [ProgramStudiController::class, 'index']
+    );
+
+    // Menampilkan mahasiswa berdasarkan program studi
     Route::get(
         '/program-studi/{id}/mahasiswa',
         [ProgramStudiController::class, 'mahasiswa']
     );
+
 });

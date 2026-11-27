@@ -1,0 +1,41 @@
+name: Uji Go Fiber API
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'latihan-fiber-api/**'
+      - '.github/workflows/uji.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'latihan-fiber-api/**'
+      - '.github/workflows/uji.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: latihan-fiber-api
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: latihan-fiber-api/go.mod
+          cache: true
+          cache-dependency-path: latihan-fiber-api/go.sum
+
+      - name: Download dependencies
+        run: go mod download
+
+      - name: Run tests
+        run: go test ./...
+
+      - name: Run vet
+        run: go vet ./...
